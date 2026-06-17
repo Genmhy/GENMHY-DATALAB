@@ -10,9 +10,13 @@ import {
   TopBar,
 } from "@genmhy/ui";
 
+import { ExecutiveStats } from "../components/executive/ExecutiveStats";
+
 import { AffiliateStatusSection } from "../components/affiliate/AffiliateStatusSection";
 import { AffiliateRevenueSection } from "../components/affiliate/AffiliateRevenueSection";
 import { AffiliateStats } from "../components/affiliate/AffiliateStats";
+import { AffiliateSalesTable } from "../components/affiliate/AffiliateSalesTable";
+
 import { RevenueChart } from "../components/charts/RevenueChart";
 import { TrafficChart } from "../components/charts/TrafficChart";
 
@@ -20,13 +24,13 @@ import { AgentsTable } from "../components/agents/AgentsTable";
 import { AutomationTable } from "../components/automation/AutomationTable";
 import { SystemHealth } from "../components/system/SystemHealth";
 import { RevenueTable } from "../components/revenue/RevenueTable";
-import { AffiliateSalesTable } from "../components/affiliate/AffiliateSalesTable";
 
-import { getMetricsFromSupabase } from "../services/dashboard-supabase.service";
+import { getDashboardOverview } from "../services/dashboard-overview.service";
 import { getRevenueChartData } from "../services/revenue-chart-supabase.service";
 
 export default async function DashboardPage() {
-  const metrics = await getMetricsFromSupabase();
+  const metrics =
+    await getDashboardOverview();
 
   const revenueChartData =
     await getRevenueChartData();
@@ -43,32 +47,39 @@ export default async function DashboardPage() {
               description="Unified intelligence layer for GENMHY DATALAB"
             />
 
+            {/* Executive Intelligence */}
+            <div className="mb-8">
+              <ExecutiveStats />
+            </div>
+
+            {/* Real KPIs */}
             <div className="mb-8 grid gap-6 md:grid-cols-4">
               <KpiCard
                 title="Revenue"
                 value={metrics.revenue}
-                change={metrics.revenue_growth}
+                change={metrics.revenueGrowth}
               />
 
               <KpiCard
                 title="Affiliate Revenue"
-                value={metrics.affiliate_revenue}
-                change={metrics.affiliate_growth}
+                value={metrics.affiliateRevenue}
+                change={metrics.affiliateGrowth}
               />
 
               <KpiCard
                 title="Traffic"
                 value={metrics.traffic}
-                change={metrics.traffic_growth}
+                change={metrics.trafficGrowth}
               />
 
               <KpiCard
                 title="AI Agents"
                 value={metrics.agents}
-                change={metrics.agents_status}
+                change={metrics.agentsStatus}
               />
             </div>
 
+            {/* Charts */}
             <div className="grid gap-6 lg:grid-cols-2">
               <ChartContainer title="Revenue Trend">
                 <RevenueChart
@@ -81,6 +92,7 @@ export default async function DashboardPage() {
               </ChartContainer>
             </div>
 
+            {/* Operations */}
             <div className="mt-6">
               <AgentsTable />
             </div>
@@ -93,20 +105,28 @@ export default async function DashboardPage() {
               <SystemHealth />
             </div>
 
+            {/* Affiliate Intelligence */}
             <div className="mt-6">
               <AffiliateStats />
             </div>
 
             <div className="mt-6">
               <AffiliateSalesTable />
-                 <div className="mt-6">
-                   <AffiliateRevenueSection />
-                     <div className="mt-6">
-                        <AffiliateStatusSection />
-                     </div>
-                   </div>
-                 </div>
-               </div>
+            </div>
+
+            <div className="mt-6">
+              <AffiliateRevenueSection />
+            </div>
+
+            <div className="mt-6">
+              <AffiliateStatusSection />
+            </div>
+
+            {/* Revenue Layer */}
+            <div className="mt-6">
+              <RevenueTable />
+            </div>
+          </div>
         </Container>
       </div>
     </DashboardLayout>

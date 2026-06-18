@@ -18,6 +18,7 @@ import { AffiliateStats } from "../components/affiliate/AffiliateStats";
 import { AffiliateSalesTable } from "../components/affiliate/AffiliateSalesTable";
 
 import { RevenueChart } from "../components/charts/RevenueChart";
+import { getTrafficChartData } from "../services/traffic-chart-supabase.service";
 import { TrafficChart } from "../components/charts/TrafficChart";
 
 import { AgentsTable } from "../components/agents/AgentsTable";
@@ -34,6 +35,9 @@ export default async function DashboardPage() {
 
   const revenueChartData =
     await getRevenueChartData();
+
+  const trafficChartData =
+    await getTrafficChartData();
 
   return (
     <DashboardLayout sidebar={<Sidebar />}>
@@ -88,8 +92,11 @@ export default async function DashboardPage() {
               </ChartContainer>
 
               <ChartContainer title="Traffic Analytics">
-                <TrafficChart />
+                <TrafficChart
+                  data={trafficChartData}
+                />
               </ChartContainer>
+
             </div>
 
             {/* Operations */}

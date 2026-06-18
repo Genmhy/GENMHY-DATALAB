@@ -9,15 +9,16 @@ import {
   Tooltip,
 } from "recharts";
 
-const data = [
-  { month: "Jan", traffic: 42000 },
-  { month: "Feb", traffic: 51000 },
-  { month: "Mar", traffic: 62000 },
-  { month: "Apr", traffic: 71000 },
-  { month: "May", traffic: 84000 },
-];
+interface TrafficChartProps {
+  data: {
+    month: string;
+    traffic: number;
+  }[];
+}
 
-export function TrafficChart() {
+export function TrafficChart({
+  data,
+}: TrafficChartProps) {
   return (
     <AreaChart
       width={500}

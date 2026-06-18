@@ -2,13 +2,20 @@ import { supabase } from "@genmhy/database";
 
 export async function getAutomationsFromSupabase() {
   const { data, error } = await supabase
-    .from("automations")
+    .from("automation_runs")
     .select("*")
-    .order("id");
+    .order("id", {
+      ascending: true,
+    });
 
   if (error) {
     throw error;
   }
 
-  return data;
+  return (data ?? []).map((job) => ({
+    id: job.id,
+    name: job.job_name,
+    status: job.status,
+    executions: job.runs,
+  }));
 }

@@ -13,13 +13,27 @@ export async function AgentsTable() {
         {agents?.map((agent) => (
           <div
             key={agent.id}
-            className="flex items-center justify-between rounded-lg border border-white/10 p-3"
+            className="rounded-lg border border-white/10 p-4"
           >
-            <span>{agent.name}</span>
+            <div className="flex items-center justify-between">
+              <span className="font-medium">
+                {agent.name}
+              </span>
 
-            <span>{agent.status}</span>
+              <span>
+                {agent.status}
+              </span>
+            </div>
 
-            <span>{agent.tasks} tasks</span>
+            <div className="mt-2 flex items-center justify-between text-sm text-zinc-400">
+              <span>
+                {agent.tasks} tasks
+              </span>
+
+              <span>
+                {agent.successRate}% success
+              </span>
+            </div>
           </div>
         ))}
       </div>
